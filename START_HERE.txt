@@ -1,13 +1,36 @@
-EVENT MANAGER - VERSION 0 WITH MYSQL
+EVENT MANAGER — MYSQL EDITION (WINDOWS)
 
-1. Install Python 3.10+ and MySQL Server 8+.
-2. Open MySQL Workbench and connect to your local server.
-3. Open instance\mysql_setup.sql.
-4. Replace REPLACE_WITH_YOUR_PASSWORD with a password you choose.
-5. Execute the SQL script.
-6. Copy .env.example to a new file named .env.
-7. In .env, replace YOUR_MYSQL_PASSWORD in DATABASE_URL with that same password.
-8. Ensure MySQL Server is running.
-9. Double-click run_windows.bat.
-10. Open http://127.0.0.1:5000 in your browser.
+BEFORE YOU START
+1. Install Python 3.10+ and tick "Add Python to PATH".
+2. Install MySQL Server 8.x and MySQL Workbench using the official MySQL Installer.
+3. Ensure the MySQL80 service is running (Windows Services).
 
+CREATE DATABASE AND APP USER
+4. Open MySQL Workbench and connect as an administrator.
+5. Open mysql_setup.sql, replace REPLACE_WITH_A_LONG_RANDOM_PASSWORD with a strong
+   unique password, then execute the whole script.
+6. Keep the password private. Do not share or commit your .env file.
+
+CONFIGURE THE APP
+7. Copy .env.example and rename the copy to .env.
+8. In Command Prompt opened in this folder, generate a secret with:
+   python -c "import secrets; print(secrets.token_hex(32))"
+9. Put the generated value after SECRET_KEY= in .env.
+10. Put the same MySQL app-user password from step 5 after DB_PASSWORD= in .env.
+    Leave DB_HOST=127.0.0.1, DB_PORT=3306 and DB_NAME=event_manager for a standard local setup.
+
+START
+11. Double-click run_windows.bat and keep its black window open.
+12. Visit http://127.0.0.1:5000.
+
+TROUBLESHOOTING
+- Access denied: DB_USER/DB_PASSWORD in .env do not match the MySQL user.
+- Can't connect: start MySQL80 service; check host and port.
+- Unknown database: execute mysql_setup.sql in Workbench.
+- python not recognised: reinstall Python and tick Add Python to PATH.
+
+NOTES
+- Tables are created automatically after connection to the existing database.
+- Existing SQLite records are NOT migrated; migration is a separate task.
+- Checkout is demo-only and does not charge payment cards.
+- COOKIE_SECURE=0 is for local HTTP only; use 1 over HTTPS in production.

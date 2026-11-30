@@ -1,83 +1,26 @@
-# Evently — Python Full-Stack Event Manager
+# Event Manager — Flask + MySQL
 
-A Flask + SQLAlchemy starter application for three account types: Audience, Artist and Service Provider.
+This Windows-ready version uses MySQL via Flask-SQLAlchemy and PyMySQL. Database
+credentials are separate environment variables assembled with SQLAlchemy URL.create,
+so special characters in passwords are handled safely.
 
-## Features included
-- Registration/login with password hashing and role-based route protection.
-- Audience: event discovery/filtering, ticket and merchandise cart, demo checkout, order history and purchase-gated reviews.
-- Artist: create events and initial ticket inventory, add more ticket types, add merchandise, post jobs and accept/reject applications.
-- Service provider: professional profile, skills/location, service listings, incoming offers, provider directory and collaboration requests.
-- MySQL database (configure MySQL Server before starting the application).
+## Setup
+1. Install Python 3.10+ and MySQL Server 8.x / MySQL Workbench.
+2. Run `mysql_setup.sql` in Workbench as an administrator after replacing its sample
+   app-user password with a strong unique password.
+3. Copy `.env.example` to `.env`.
+4. Generate a secret: `python -c "import secrets; print(secrets.token_hex(32))"`
+   Put it in `SECRET_KEY`. Put the MySQL app user's password in `DB_PASSWORD`.
+5. Double-click `run_windows.bat`, then visit http://127.0.0.1:5000.
 
-## Run locally
-Python 3.10+ recommended.
+The MySQL dialect uses `mysql+pymysql`, `utf8mb4`, pool pre-ping and connection recycling.
+See [Flask-SQLAlchemy configuration](https://flask-sqlalchemy.palletsprojects.com/en/stable/config/)
+and [SQLAlchemy MySQL dialect](https://docs.sqlalchemy.org/en/20/dialects/mysql.html).
 
-```bash
-# 1. Create and activate a virtual environment
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Optional: copy .env.example to .env and set a strong SECRET_KEY
-# 
-
-# 4. Start the website
-python app.py
-```
-
-Open http://127.0.0.1:5000
-
-## Project structure
-```text
-event_manager/
-├── app.py
-├── auth.py
-├── config.py
-├── extensions.py
-├── models.py
-├── requirements.txt
-├── .env.example
-├── README.md
-├── instance/
-│   └── event_manager.db       # created automatically by Flask-SQLAlchemy
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── main.js
-│   └── uploads/               # reserved for uploaded media
-└── templates/
-    ├── base.html
-    ├── index.html
-    ├── events.html
-    ├── event_detail.html
-    ├── register.html
-    ├── login.html
-    ├── dashboard_audience.html
-    ├── dashboard_artist.html
-    ├── dashboard_provider.html
-    ├── event_form.html
-    ├── job_form.html
-    ├── jobs.html
-    ├── service_form.html
-    ├── services.html
-    ├── providers.html
-    ├── profile.html
-    ├── cart.html
-    └── error.html
-```
-
-## Database tables
-`user`, `event`, `ticket_type`, `merchandise`, `cart_item`, `order`, `order_item`, `review`, `job`, `application`, `service`, `offer`, `collaboration`.
-
-## Important implementation notes
-- Checkout is deliberately a **demo checkout**. It creates an order and adjusts inventory, but it does not charge a card. Integrate Stripe Checkout or Payment Intents, verify webhook signatures server-side, and only mark orders paid after verified payment confirmation before accepting real payments.
-- This is a starter MVP, not production-hardened. Before launch add CSRF protection to every state-changing form, email verification, password reset, rate limiting, audit logs, stronger input validation, transactional stock reservation/locking, privacy/terms pages, backups, monitoring and secure production configuration.
-- Role switching is not implemented as a self-service role-label toggle. Users register separate accounts for separate roles; this prevents privilege escalation. A future linked-account switcher should authenticate ownership of each account and re-check permissions on every request.
-- Event image field accepts an image URL for the MVP. The `static/uploads` directory is reserved for a future validated upload workflow.
-- Currency is displayed as EUR in the starter UI. Configure currency and tax rules for the launch country/business model.
+## Security notes
+- Never share or commit `.env`; it contains your secret and database password.
+- The app database user is separate from the MySQL administrator and scoped to
+  `event_manager`.
+- Use `COOKIE_SECURE=1` only over HTTPS.
+- Existing SQLite records are not automatically migrated.
+- Checkout remains demo-only. This starter is not a substitute for a production audit.

@@ -1,11 +1,11 @@
 import os
 from dotenv import load_dotenv
-load_dotenv()  # Load settings from the project .env file before Config is imported
+load_dotenv()
 from datetime import datetime
 from flask import Flask, render_template, redirect, url_for, flash, request, abort
 from flask_login import current_user
 from config import Config
-from extensions import db, login_manager
+from extensions import db, login_manager, csrf
 from models import User, Event, TicketType, Merchandise, CartItem, Order, OrderItem, Review, Job, Application, Service, Offer, Collaboration
 from auth import auth_bp
 from werkzeug.utils import secure_filename
@@ -16,7 +16,25 @@ def create_app():
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
     db.init_app(app)
     login_manager.init_app(app)
+    csrf.init_app(app)
     app.register_blueprint(auth_bp)
+    import logging
+    from logging.handlers import RotatingFileHandler
+    handler = RotatingFileHandler("event_manager_security.log", maxBytes=1000000, backupCount=3)
+    handler.setLevel(logging.WARNING)
+    app.logger.addHandler(handler)
+    @app.after_request
+    def security_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"
+        return response
+    @app.errorhandler(500)
+    def server_error(error):
+        app.logger.exception("Unhandled application error")
+        db.session.rollback()
+        return render_template("error.html", code=500, message="An unexpected error occurred. Please try again later."), 500
 
     def role_required(*roles):
         from functools import wraps
@@ -305,4 +323,4 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
