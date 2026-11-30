@@ -1,0 +1,13 @@
+EVENT MANAGER - VERSION 0 WITH MYSQL
+
+1. Install Python 3.10+ and MySQL Server 8+.
+2. Open MySQL Workbench and connect to your local server.
+3. Open instance\mysql_setup.sql.
+4. Replace REPLACE_WITH_YOUR_PASSWORD with a password you choose.
+5. Execute the SQL script.
+6. Copy .env.example to a new file named .env.
+7. In .env, replace YOUR_MYSQL_PASSWORD in DATABASE_URL with that same password.
+8. Ensure MySQL Server is running.
+9. Double-click run_windows.bat.
+10. Open http://127.0.0.1:5000 in your browser.
+
