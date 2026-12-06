@@ -30,7 +30,7 @@
             <strong>€{{ '%.2f'|format(t.price) }}</strong>
             {% if current_user.is_authenticated and current_user.role == 'audience' %}
             <form method="post" action="{{ url_for('cart_add',kind='ticket',item_id=t.id) }}">
-                {{ csrf_token() }}
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="quantity" value="1">
                 <button class="btn small primary" {% if t.quantity<=t.sold %}disabled{% endif %}>Add</button>
             </form>

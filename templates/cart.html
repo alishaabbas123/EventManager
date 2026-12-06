@@ -15,10 +15,8 @@
             <small>{{ item.quantity }} × €{{ '%.2f'|format(unit) }}</small>
         </div>
         <strong>€{{ '%.2f'|format(unit*item.quantity) }}</strong>
-        <form method="post" action="{{ url_for('cart_remove',item_id=item.id) }}">
-            <!--{{ csrf_token() }}-->
-            <!--csrf token-->
-            <input type="hidden" name="csrf_token" value="{{ csrf_token(1234) }}">
+        <form method="post" action="{{ url_for('cart_remove', item_id=item.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class="remove-btn">Remove</button>
         </form>
     </div>{% else %}<div class="empty-state compact">
@@ -32,7 +30,7 @@
             <strong>€{{ '%.2f'|format(total) }}</strong>
         </div>
         <form method="post" action="{{ url_for('checkout') }}">
-            {{ csrf_token() }}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class="btn primary full">Continue to demo checkout</button>
         </form><p class="fine-print">Demo checkout only — no payment details are collected and no real payment is taken.</p>
         {% endif %}
