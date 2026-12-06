@@ -193,7 +193,7 @@ def create_app():
             if existing: existing.quantity = min(existing.quantity + qty, available)
             else: db.session.add(CartItem(user_id=current_user.id,item_type=kind,item_id=item_id,quantity=qty))
             db.session.commit(); flash("Added to cart.", "success")
-        return redirect(request.referrer or url_for("events"))
+        return redirect(url_for("events"))
 
     @app.route("/cart/remove/<int:item_id>", methods=["POST"])
     @role_required("audience")
