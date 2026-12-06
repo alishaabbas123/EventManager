@@ -30,7 +30,8 @@
             <strong>€{{ '%.2f'|format(t.price) }}</strong>
             {% if current_user.is_authenticated and current_user.role == 'audience' %}
             <form method="post" action="{{ url_for('cart_add',kind='ticket',item_id=t.id) }}">
-                {{ csrf_token() }}
+                <!--csrf token-->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token(1234) }}">
                 <input type="hidden" name="quantity" value="1">
                 <button class="btn small primary" {% if t.quantity<=t.sold %}disabled{% endif %}>Add</button>
             </form>
@@ -54,7 +55,8 @@
         <strong>€{{ '%.2f'|format(m.price) }}</strong>
         {% if current_user.is_authenticated and current_user.role=='audience' %}
         <form method="post" action="{{ url_for('cart_add',kind='merch',item_id=m.id) }}">
-            {{ csrf_token() }}
+            <!--csrf token-->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token(1234) }}">
             <button class="btn small secondary" {% if m.stock<=0 %}disabled{% endif %}>Add</button>
         </form>
         {% endif %}
@@ -67,7 +69,8 @@
 {% if current_user.is_authenticated and current_user.role=='artist' and current_user.id==event.artist_id %}
 <div class="two-col">
     <form class="panel form-stack" method="post" action="{{ url_for('ticket_inventory',event_id=event.id) }}">
-        {{ csrf_token() }}
+        <!--csrf token-->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token(1234) }}">
         <h3>Add ticket type</h3>
         <input name="name" placeholder="VIP / Standard" required>
         <input name="price" type="number" step=".01" min="0" placeholder="Price (€)" required>
@@ -75,7 +78,8 @@
         <button class="btn primary">Add tickets</button>
     </form>
     <form class="panel form-stack" method="post" action="{{ url_for('merch_new',event_id=event.id) }}">
-        {{ csrf_token() }}
+        <!--csrf token-->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token(1234) }}">
         <h3>Add merchandise</h3>
         <input name="name" placeholder="Item name" required>
         <input name="description" placeholder="Description">
