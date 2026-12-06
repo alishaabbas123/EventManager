@@ -1,0 +1,88 @@
+{% extends 'base.html' %}{% block title %}Discover experiences{% endblock %}{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">YOUR NEXT GREAT MEMORY STARTS HERE</span>
+        <h1>Make room for<br><em>something unforgettable.</em></h1>
+        <p>Discover live events, meet the people behind them, and find the services that bring every moment to life.</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="{{ url_for('events') }}">Explore events<span>↗</span></a>
+            <a class="text-link" href="{{ url_for('auth.register') }}">Create an account →</a>
+        </div>
+        <div class="hero-proof">
+            <span class="proof-dot"></span>
+            One place for events, talent & services
+        </div>
+    </div>
+    <div class="hero-art">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card card-back">
+            <span>LIVE · TOGETHER</span>
+            <strong>Good times<br>are calling.</strong><i>✳</i>
+        </div>
+        <div class="art-card card-front">
+            <div class="art-image">✦</div>
+            <small>THE NIGHT IS YOURS</small>
+            <strong>Find your<br>kind of magic.</strong>
+            <span class="art-arrow">↗</span>
+        </div>
+        <div class="floating-note">✦ Discover · Book · Belong</div>
+    </div>
+</section>
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">CURATED FOR YOU</span>
+            <h2>Find your next event</h2>
+        </div>
+        <a class="text-link" href="{{ url_for('events') }}">View all events →</a>
+    </div>
+
+{% if events %}
+<div class="event-grid">
+    {% for event in events[:3] %}
+    <a class="event-card" href="{{ url_for('event_detail',event_id=event.id) }}">
+        <div class="event-cover" style="{% if event.image_url %}background-image:linear-gradient(0deg,#17152c66,#17152c11),url('{{ event.image_url }}'){% endif %}">
+            <span class="tag">{{ event.category }}</span>
+            <span class="cover-symbol">✳</span>
+        </div>
+        <div class="event-card-body">
+            <div class="event-date">
+            {{ event.starts_at.strftime('%d %b %Y · %H:%M') }}
+        </div>
+        <h3>{{ event.title }}</h3>
+        <p>⌖ {{ event.location }}</p>
+    </div>
+</a>{% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">✳</div>
+    <h3>Your next favourite event is waiting</h3>
+    <p>There are no events published yet. Artist accounts can add the first one.</p>
+    <a class="btn secondary" href="{{ url_for('auth.register') }}">Join Evently</a>
+</div>
+{% endif %}
+</section>
+<section class="role-strip">
+    <div>
+        <span class="eyebrow">BUILT FOR EVERY SIDE OF THE SHOW</span>
+        <h2>One platform.<br>Three ways to shine.</h2>
+    </div>
+    <div class="role-mini">
+        <b>01 / AUDIENCE</b>
+        <h3>Be in the moment.</h3>
+        <p>Find events, book tickets and collect memories.</p>
+    </div>
+    <div class="role-mini">
+        <b>02 / ARTISTS</b>
+        <h3>Bring it to life.</h3>
+        <p>Publish events, sell tickets and find your crew.</p>
+    </div>
+    <div class="role-mini">
+        <b>03 / PROVIDERS</b>
+        <h3>Make it happen.</h3>
+        <p>Showcase your skills and connect with clients.</p>
+    </div>
+</section>
+{% endblock %}
